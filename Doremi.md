@@ -1,5 +1,3 @@
-# Doremi 
-
 This guide describes how to automate CineGame in a Doremi setup in a 3 step process:
 1. Doremi setup 
 2. Macro setup
