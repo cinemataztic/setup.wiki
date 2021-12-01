@@ -1,18 +1,15 @@
-The Cinemataztic unit placed in the projection room for game and video playout is called DCH-P (Digital Cinema Hub Player).
-
-# Network setup
 The unit can be reached by IP address or hostname.local. This is a prerequisite for cueing games in network-based automation setups.
 Depending on your setup, you may need to configure your machines with fixed IP addresses via DHCP (mac address based IP reservation) or completely static IP addresses.
 
 Depending on your setup, you may need to configure your machines with fixed IP addresses via DHCP (mac address based IP reservation) or completely static IP addresses.
 
-## DHCP (default)
+# DHCP (default)
 The boxes are configured for DHCP based network per default.
 
 **DHCP + mac based address reservation**
 You may configure your DHCP server to provide a stable IP address for each machine based on its mac address. 
 
-## Static IP
+# Static IP
 If you need a static IP address (e.g. because DHCP-based address reservation is unavailable) the machines can be configured with a static IP address.
 You'll need the following information:
 - IP address (CIDR notation)
@@ -61,7 +58,7 @@ network:  
      dhcp4: yes
 ```
 
-## Multiple Network Interfaces
+# Multiple Network Interfaces
 If your machine has been configured with multiple network interfaces, these can be configured individually. 
 In a typical setup this could look like: 
 1. NIC1 is configured to access internet (usually DHCP)
