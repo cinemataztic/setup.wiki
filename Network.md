@@ -1,15 +1,16 @@
+# Setup
 Machines can be reached by IP address or hostname.local. This is a prerequisite for cueing games in network-based automation setups.
 Depending on your setup, you may need to configure your machines with fixed IP addresses via DHCP (mac address based IP reservation) or completely static IP addresses.
 
 Depending on your setup, you may need to configure your machines with fixed IP addresses via DHCP (mac address based IP reservation) or completely static IP addresses.
 
-# DHCP (default)
+## DHCP (default)
 The boxes are configured for DHCP based network per default.
 
-## DHCP + mac based address reservation
+### DHCP + mac based address reservation
 You may configure your DHCP server to provide a stable IP address for each machine based on its mac address. The mac address can be found on cloud.cinemataztic.com once the machine has been set up.
 
-## Static IP
+### Static IP
 If you need a static IP address (e.g. because DHCP-based address reservation is unavailable) the machines can be configured with a static IP address.
 You'll need the following information:
 - IP address (CIDR notation)
@@ -18,7 +19,7 @@ You'll need the following information:
 
 The machines run Ubuntu 20, and static IP addresses can be set via the netplan utility: https://netplan.io/
 
-### Example
+#### Example
 1. Log in to the machine locally using the admin user (cinemataztic). You may need to press ctrl + alt + f2 to open a new terminal session.
 2. Open the file /etc/netplan/01-netcfg.yaml using your favourite terminal based editor (e.g. vim or nano).
 ```
@@ -61,14 +62,14 @@ network:  
     dhcp4: yes
 ```
 
-## Multiple Network Interfaces
+### Multiple Network Interfaces
 If your machine has been configured with multiple network interfaces, these can be configured individually. 
 In a typical setup this could look like: 
 1. NIC1 is configured to access internet (usually DHCP)
 2. NIC2 is connected to the cinemas ethernet-based automation network (this interface would likely have a static IP address).
 
 
-### Enabling additional network interfaces
+#### Enabling additional network interfaces
 Per default the installer only enables the NIC used during the OS installation process. This means that any secondary network interfaces must be enabled manually. Network interfaces are enabled by creating a netplan configuration (yaml) and enabling the configuration.
 
 1. Identify network cards: `~: ip a`
