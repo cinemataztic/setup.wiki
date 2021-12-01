@@ -9,10 +9,10 @@ Depending on your setup, you may need to configure your machines with fixed IP 
 ## DHCP (default)
 The boxes are configured for DHCP based network per default.
 
-### DHCP + mac based address reservation
-You may configure your DHCP server to provide a stable IP address for each machine based on its mac address. The mac address can be found on cloud.cinemataztic.com once the machine has been set up.
+**DHCP + mac based address reservation**
+You may configure your DHCP server to provide a stable IP address for each machine based on its mac address. 
 
-### Static IP
+## Static IP
 If you need a static IP address (e.g. because DHCP-based address reservation is unavailable) the machines can be configured with a static IP address.
 You'll need the following information:
 - IP address (CIDR notation)
@@ -21,12 +21,11 @@ You'll need the following information:
 
 The machines run Ubuntu 20, and static IP addresses can be set via the netplan utility: https://netplan.io/
 
-#### Example
+
+**Example**
+
 1. Log in to the machine locally using the admin user (cinemataztic). You may need to press ctrl + alt + f2 to open a new terminal session.
-2. Open the file /etc/netplan/01-netcfg.yaml using your favourite terminal based editor (e.g. vim or nano).
-```
-~: nano /etc/netplan/01-netcfg.yaml
-```
+2. Open the file /etc/netplan/01-netcfg.yaml using your favourite terminal based editor (e.g. vim or nano): `nano /etc/netplan/01-netcfg.yaml`
 3. Add your network configuration to the file. If going for static IP the notation must be CIDR. The example below sets the IP address of the machine to the static 192.168.1.2 in the 255.255.255.0 subnet, corresponding to the CIDR 192.168.1.2/24. We assume that the NIC is called `eno1`
 
 ```
@@ -44,34 +43,33 @@ network:
       addresses:
       - 192.168.1.2/24
 ```
-Save and close the file and try the netplan configuration with the command:
+Save and close the file and try the netplan configuration with the command: `netplan try`
 
-```
-~: netplan try
-```
-**netplan try**: Apply configuration and wait for user confirmation; will roll back if network is broken or no confirmation is given.
 
-### Reverting
+**Reverting**
+
 If you saved the configuration in the previous step and wish to roll back to a DHCP configuration, here's an example configuration:
+
 ```
 # This file describes the network interfaces available on your system 
 # For more information, see netplan(5). 
 network:   
-  version: 2   
-  renderer: networkd   
-  ethernets:     
-    eno1:       
-    dhcp4: yes
+   version: 2   
+   renderer: networkd   
+   ethernets:     
+     eno1:       
+     dhcp4: yes
 ```
 
-### Multiple Network Interfaces
+## Multiple Network Interfaces
 If your machine has been configured with multiple network interfaces, these can be configured individually. 
 In a typical setup this could look like: 
 1. NIC1 is configured to access internet (usually DHCP)
 2. NIC2 is connected to the cinemas ethernet-based automation network (this interface would likely have a static IP address).
 
 
-#### Enabling additional network interfaces
+**Enabling additional network interfaces**
+
 Per default the installer only enables the NIC used during the OS installation process. This means that any secondary network interfaces must be enabled manually. Network interfaces are enabled by creating a netplan configuration (yaml) and enabling the configuration.
 
 1. Identify network cards: `~: ip a`
@@ -120,16 +118,23 @@ Changing the harware unit in a cinema hall involes the following 3 steps:
 2. Unlink and delete the existing unit from cloud.cinemataztic.com
 4. Set up the new hardware unit
 
-#### Removing the existing unit
+
+**Removing the existing unit**
+
 1. Power down the existing unit by pressing power button for 1 second
 2. Once the machine has been powered off disconnect the cables - remove the cables that won't be used by the new unit completely
 
-#### Unlink the existing unit
+
+**Unlink the existing unit**
+
 1. Go to cloud.cinemataztic.com and find the screen you wish to add the new unit to.
 2. Take note of the mac address of the machine you wish to replace. It will be in the format `xx:xx:xx:xx:xx:xx`. You will need this later to delete the old unit from the system.
 3. Locate for the unlink button under player info and press it to unlink the machine <img width="27" alt="Screenshot 2021-11-30 at 12 54 58" src="https://user-images.githubusercontent.com/6972570/144042892-a36728f2-8fce-4119-93ff-0abc3823f5c5.png">
 
-#### Set up the new hardware unit
+
+**Set up the new hardware unit**
+
 1. Follow the instructions at [install.cinemataztic.com](http://install.cinemataztic.com)
 2. Go to the [players overview](https://cloud.cinemataztic.com/#/players) on cloud and locate the old machine by it's mac address you took note of in a previous step.
-3. Locate the v symbol to the far right and click it to open the dropdown menu. Click DELETE to remove the machine. <img width="154" alt="Screenshot 2021-11-30 at 12 59 23" src="https://user-images.githubusercontent.com/6972570/144043513-6bda84e2-5a4c-4bed-84a3-4035c6c4db9b.png">
+3. Locate the v symbol to the far right and click it to open the dropdown menu. Click DELETE to remove the machine. 
+<img width="154" alt="Screenshot 2021-11-30 at 12 59 23" src="https://user-images.githubusercontent.com/6972570/144043513-6bda84e2-5a4c-4bed-84a3-4035c6c4db9b.png">
