@@ -1,9 +1,10 @@
+# Setup
 This guide describes how to automate CineGame in a Doremi setup in a 3 step process:
 1. Doremi setup 
 2. Macro setup
 3. Testing
 
-## 1. Device setup
+## Device
 1. Open Device Manager
 2. Add new device of type "Raw"
 3. Add device information
@@ -14,7 +15,7 @@ This guide describes how to automate CineGame in a Doremi setup in a 3 step proc
 _It is a good idea to have set up the machine to have a reserved IP address on the networks DHCP server, to ensure it has the same address between reboots._
 ![doremi-device-setup](https://user-images.githubusercontent.com/6972570/144060542-738197ec-8e29-4b8a-8124-2300948be89a.jpg)
 
-## 2. Macro setup
+## Macro
 The content playlists on the CineGame machines can have several "targets" e.g. "adults" or "family", which can be used to trigger different games in front of different shows. Triggering start of these games can be done by including a cue to the CineGame machine in the macro.
 
 1. Open Macro Editor: (Menu→Doremi Labs, Inc. → Macro Editor)
