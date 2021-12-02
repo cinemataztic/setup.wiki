@@ -22,11 +22,11 @@ The machines run Ubuntu 20, and static IP addresses can be set via the netplan u
 **Example**
 
 1. Log in to the machine locally using the admin user (cinemataztic). You may need to press ctrl + alt + f2 to open a new terminal session.
-2. Open the file /etc/netplan/01-netcfg.yaml using your favourite terminal based editor (e.g. vim or nano): `nano /etc/netplan/01-netcfg.yaml`
+2. Open the file /etc/netplan/02-cinemataztic-network-manager.yaml using your favourite terminal based editor (e.g. vim or nano): `nano /etc/netplan/02-cinemataztic-network-manager.yaml`
 3. Add your network configuration to the file. If going for static IP the notation must be CIDR. The example below sets the IP address of the machine to the static 192.168.1.2 in the 255.255.255.0 subnet, corresponding to the CIDR 192.168.1.2/24. We assume that the NIC is called `eno1`
 
 ```
-# /etc/netplan/01-netcfg.yaml 
+# /etc/netplan/02-cinemataztic-network-manager.yaml
 # This file describes the network interfaces available on your system 
 # For more information, see netplan(5). 
 
